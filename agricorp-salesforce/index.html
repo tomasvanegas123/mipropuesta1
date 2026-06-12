@@ -1,0 +1,416 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Agricorp × Salesforce — Canal B2B + IA</title>
+  <meta name="description" content="Cómo Agricorp puede convertir su red de distribución y su data en ventaja competitiva" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+<!-- Scroll progress -->
+<div id="scroll-progress"></div>
+
+<!-- ── NAV ─────────────────────────────────────────── -->
+<nav>
+  <a href="#hero" class="nav-logo">
+    <div class="nav-logo-icon">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.5">
+        <path d="M12 2C8 2 4 5 4 9c0 5 8 13 8 13s8-8 8-13c0-4-4-7-8-7z"/>
+        <circle cx="12" cy="9" r="2.5"/>
+      </svg>
+    </div>
+    <div>
+      <span>AGRICORP</span>
+      <div class="x-sf">× Salesforce</div>
+    </div>
+  </a>
+
+  <ul class="nav-links" id="nav-links">
+    <li><a href="#personas">Contexto</a></li>
+    <li><a href="#struggle">Desafío</a></li>
+    <li><a href="#shift">Solución</a></li>
+    <li><a href="#demos">Demos</a></li>
+    <li><a href="#impact">Impacto</a></li>
+    <li><a href="#cta-section" class="nav-cta">Agenda</a></li>
+  </ul>
+
+  <button class="burger" id="burger" aria-label="Menú">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<!-- ── HERO ─────────────────────────────────────────── -->
+<section id="hero">
+  <canvas id="hero-canvas"></canvas>
+  <div class="hero-content">
+    <div class="hero-badge">
+      <span class="hero-badge-dot"></span>
+      Presentación para Agricorp · 2026
+    </div>
+    <h1 class="hero-title">Tu canal B2B,<br>potenciado por IA</h1>
+    <p class="hero-subtitle">
+      Cómo Agricorp puede convertir su red de distribución y su data en ventaja competitiva con Salesforce.
+    </p>
+    <div class="hero-ctas">
+      <a href="#cta-section" class="btn-primary">
+        Agenda una sesión con Tomas
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M5 12h14M12 5l7 7-7 7"/>
+        </svg>
+      </a>
+      <a href="#demos" class="btn-secondary">
+        Ver demos
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <polygon points="5 3 19 12 5 21 5 3"/>
+        </svg>
+      </a>
+    </div>
+  </div>
+  <div class="hero-scroll">
+    <svg width="16" height="20" viewBox="0 0 16 20" fill="none" stroke="currentColor" stroke-width="1.5">
+      <rect x="5" y="2" width="6" height="10" rx="3"/>
+      <line x1="8" y1="14" x2="8" y2="18"/>
+      <polyline points="5 16 8 19 11 16"/>
+    </svg>
+    Scroll
+  </div>
+</section>
+
+<!-- ── PERSONAS ─────────────────────────────────────── -->
+<section id="personas">
+  <div class="container">
+    <span class="section-tag">El equipo de Agricorp</span>
+    <h2 class="section-title">Tres voces, un mismo desafío</h2>
+    <p class="section-lead">Antes de hablar de tecnología, escuchemos a quienes la necesitan.</p>
+
+    <div class="cards-grid">
+
+      <div class="persona-card reveal">
+        <div class="avatar">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.5">
+            <path d="M20 7H4a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2z"/>
+            <path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/>
+          </svg>
+        </div>
+        <div class="persona-name">Diego Muñoz</div>
+        <div class="persona-role">Director de Commerce</div>
+        <blockquote class="persona-quote">
+          "Tenemos la data, pero no la estamos usando. Cada temporada dejamos dinero sobre la mesa."
+        </blockquote>
+      </div>
+
+      <div class="persona-card reveal">
+        <div class="avatar">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.5">
+            <rect x="2" y="3" width="20" height="14" rx="2"/>
+            <path d="M8 21h8M12 17v4"/>
+          </svg>
+        </div>
+        <div class="persona-name">Gerente de TI</div>
+        <div class="persona-role">Infraestructura & Sistemas</div>
+        <blockquote class="persona-quote">
+          "Nuestros sistemas no se hablan entre sí. El ERP, el CRM y el portal son tres islas separadas."
+        </blockquote>
+      </div>
+
+      <div class="persona-card reveal">
+        <div class="avatar">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.5">
+            <path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/>
+          </svg>
+        </div>
+        <div class="persona-name">CEO</div>
+        <div class="persona-role">Dirección General</div>
+        <blockquote class="persona-quote">
+          "Quiero que la IA trabaje para nosotros, no al revés. Necesito resultados, no proyectos piloto eternos."
+        </blockquote>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ── HOOK ─────────────────────────────────────────── -->
+<section id="hook">
+  <div class="hook-bg"></div>
+  <div class="container text-center">
+    <h2 class="hook-headline reveal">
+      El mercado agrícola B2B está cambiando<br>
+      <em>más rápido que los sistemas que lo soportan.</em>
+    </h2>
+    <p class="hook-sub reveal">
+      Los distribuidores esperan experiencias digitales. La competencia ya las ofrece. El reloj corre.
+    </p>
+  </div>
+</section>
+
+<!-- ── STRUGGLE ─────────────────────────────────────── -->
+<section id="struggle">
+  <div class="container">
+    <span class="section-tag">El estado actual</span>
+    <h2 class="section-title">Antes de Salesforce: el costo de la fricción</h2>
+    <p class="section-lead">Así se ve hoy la operación B2B de muchas agro-empresas en Centroamérica.</p>
+
+    <div class="struggle-grid">
+      <div>
+        <div class="state-badge badge-before">Estado actual ↓</div>
+        <div class="bar-group" id="bars-before">
+
+          <div class="bar-item reveal">
+            <div class="bar-label">Pedidos gestionados manualmente <span>85%</span></div>
+            <div class="bar-track"><div class="bar-fill bad" data-width="85"></div></div>
+          </div>
+
+          <div class="bar-item reveal">
+            <div class="bar-label">Data sin monetizar <span>90%</span></div>
+            <div class="bar-track"><div class="bar-fill bad" data-width="90"></div></div>
+          </div>
+
+          <div class="bar-item reveal">
+            <div class="bar-label">Visibilidad de inventario en tiempo real <span>20%</span></div>
+            <div class="bar-track"><div class="bar-fill bad" data-width="20"></div></div>
+          </div>
+
+          <div class="bar-item reveal">
+            <div class="bar-label">Compradores que evitan outreach irrelevante <span>73%</span></div>
+            <div class="bar-track"><div class="bar-fill bad" data-width="73"></div></div>
+          </div>
+
+        </div>
+      </div>
+
+      <div>
+        <div class="state-badge badge-after">Con Salesforce ↑</div>
+        <div class="bar-group" id="bars-after">
+
+          <div class="bar-item reveal">
+            <div class="bar-label">Pedidos automatizados con IA <span>85%</span></div>
+            <div class="bar-track"><div class="bar-fill good" data-width="85"></div></div>
+          </div>
+
+          <div class="bar-item reveal">
+            <div class="bar-label">Data activada en decisiones <span>90%</span></div>
+            <div class="bar-track"><div class="bar-fill good" data-width="90"></div></div>
+          </div>
+
+          <div class="bar-item reveal">
+            <div class="bar-label">Inventario en tiempo real <span>95%</span></div>
+            <div class="bar-track"><div class="bar-fill good" data-width="95"></div></div>
+          </div>
+
+          <div class="bar-item reveal">
+            <div class="bar-label">Personalización activa del canal <span>88%</span></div>
+            <div class="bar-track"><div class="bar-fill good" data-width="88"></div></div>
+          </div>
+
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── SHIFT ─────────────────────────────────────────── -->
+<section id="shift">
+  <div class="container">
+    <span class="section-tag" style="color:var(--green-pale)">La solución</span>
+    <h2 class="section-title light">Una plataforma. Tres superpoderes.</h2>
+    <p class="section-lead light">Salesforce conecta ventas, datos e inteligencia en una sola capa operacional.</p>
+
+    <div class="shift-cards">
+
+      <div class="shift-card reveal">
+        <div class="shift-icon">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#7AB648" stroke-width="1.5">
+            <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>
+            <polyline points="9 22 9 12 15 12 15 22"/>
+          </svg>
+        </div>
+        <div class="shift-name">B2B Commerce Cloud</div>
+        <div class="shift-desc">Portal de autoservicio para distribuidores con catálogo inteligente, precios por segmento y órdenes 24/7 sin fricción.</div>
+      </div>
+
+      <div class="shift-card reveal">
+        <div class="shift-icon">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#7AB648" stroke-width="1.5">
+            <ellipse cx="12" cy="5" rx="9" ry="3"/>
+            <path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"/>
+            <path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/>
+          </svg>
+        </div>
+        <div class="shift-name">Data Cloud + Tableau</div>
+        <div class="shift-desc">Unifica ERP, CRM y operaciones de campo en una sola fuente de verdad. Analítica predictiva para cada temporada y segmento.</div>
+      </div>
+
+      <div class="shift-card reveal">
+        <div class="shift-icon">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#7AB648" stroke-width="1.5">
+            <path d="M12 2a10 10 0 1 0 10 10"/>
+            <path d="M12 8v4l3 3"/>
+            <path d="M18.5 2.5l3 3-9 9-4 1 1-4 9-9z"/>
+          </svg>
+        </div>
+        <div class="shift-name">Agentforce</div>
+        <div class="shift-desc">Agentes de IA que gestionan pedidos, responden consultas y hacen seguimiento de oportunidades de forma autónoma, sin intervención humana.</div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ── RESOLUTION ────────────────────────────────────── -->
+<section id="resolution">
+  <div class="container">
+    <span class="section-tag">Después de la transformación</span>
+    <h2 class="section-title">El equipo de Agricorp, empoderado</h2>
+    <p class="section-lead">Con Salesforce, las mismas personas logran resultados radicalmente distintos.</p>
+
+    <div class="resolution-grid">
+
+      <div class="resolution-card reveal">
+        <div class="persona-name">Diego Muñoz</div>
+        <div class="persona-role" style="color:var(--green-primary);font-size:0.8rem;font-weight:500;margin-bottom:1rem;">Director de Commerce</div>
+        <blockquote class="resolution-quote">
+          "Ahora veo en tiempo real qué distribuidor está listo para reordenar y qué producto recomendar. La data trabaja para mí."
+        </blockquote>
+        <div class="bar-track"><div class="bar-fill good" data-width="82" style="width:0%"></div></div>
+        <div style="font-size:0.75rem;color:var(--text-muted);margin-top:0.4rem;">+30% conversión B2B</div>
+      </div>
+
+      <div class="resolution-card reveal">
+        <div class="persona-name">Gerente de TI</div>
+        <div class="persona-role" style="color:var(--green-primary);font-size:0.8rem;font-weight:500;margin-bottom:1rem;">Infraestructura & Sistemas</div>
+        <blockquote class="resolution-quote">
+          "Todos los sistemas ahora comparten datos en tiempo real. Una sola integración, cero silos. Mi equipo duerme tranquilo."
+        </blockquote>
+        <div class="bar-track"><div class="bar-fill good" data-width="90" style="width:0%"></div></div>
+        <div style="font-size:0.75rem;color:var(--text-muted);margin-top:0.4rem;">2.4x mayor capacidad analítica</div>
+      </div>
+
+      <div class="resolution-card reveal">
+        <div class="persona-name">CEO</div>
+        <div class="persona-role" style="color:var(--green-primary);font-size:0.8rem;font-weight:500;margin-bottom:1rem;">Dirección General</div>
+        <blockquote class="resolution-quote">
+          "El canal B2B opera solo en las noches y los fines de semana. Agentforce atiende a los distribuidores mientras yo duermo."
+        </blockquote>
+        <div class="bar-track"><div class="bar-fill good" data-width="100" style="width:0%"></div></div>
+        <div style="font-size:0.75rem;color:var(--text-muted);margin-top:0.4rem;">24/7 disponibilidad del canal</div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ── DEMOS ──────────────────────────────────────────── -->
+<section id="demos">
+  <div class="container">
+    <span class="section-tag" style="color:var(--green-pale)">Demos en vivo</span>
+    <h2 class="section-title light">Véalo en acción</h2>
+    <p class="section-lead light">Dos demos que muestran exactamente lo que Agricorp puede implementar.</p>
+
+    <div class="demos-grid">
+
+      <a href="https://www.salesforce.com/products/demos/" target="_blank" rel="noopener" class="demo-card reveal">
+        <div class="demo-icon">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#7AB648" stroke-width="1.5">
+            <path d="M12 2a10 10 0 1 0 10 10"/>
+            <path d="M12 8v4l3 3"/>
+            <path d="M18.5 2.5l3 3-9 9-4 1 1-4 9-9z"/>
+          </svg>
+        </div>
+        <div class="demo-title">Agentforce Commerce</div>
+        <div class="demo-desc">Cómo un agente de IA gestiona pedidos B2B de forma autónoma, 24/7 — sin intervención del equipo de ventas.</div>
+        <div class="demo-cta">
+          Ver Agentforce en acción
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M5 12h14M12 5l7 7-7 7"/>
+          </svg>
+        </div>
+      </a>
+
+      <a href="https://www.salesforce.com/eu/commerce/b2b-ecommerce/" target="_blank" rel="noopener" class="demo-card reveal">
+        <div class="demo-icon">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#7AB648" stroke-width="1.5">
+            <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>
+            <polyline points="9 22 9 12 15 12 15 22"/>
+          </svg>
+        </div>
+        <div class="demo-title">B2B Commerce Platform</div>
+        <div class="demo-desc">Portal de autoservicio para distribuidores con catálogo inteligente, precios por segmento y gestión de órdenes en tiempo real.</div>
+        <div class="demo-cta">
+          Ver B2B Commerce
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M5 12h14M12 5l7 7-7 7"/>
+          </svg>
+        </div>
+      </a>
+
+    </div>
+  </div>
+</section>
+
+<!-- ── IMPACT ─────────────────────────────────────────── -->
+<section id="impact">
+  <div class="impact-bg"></div>
+  <div class="container text-center" style="position:relative;z-index:1;">
+    <span class="section-tag" style="color:var(--green-pale)">El impacto</span>
+    <h2 class="section-title light">Números que importan</h2>
+    <p class="section-lead light" style="margin-inline:auto;">Benchmarks verificados de clientes Salesforce en el sector B2B.</p>
+
+    <div class="impact-grid">
+      <div class="stat-card reveal">
+        <span class="stat-number" data-target="30" data-suffix="%">0%</span>
+        <div class="stat-label">Aumento en conversión B2B<br>con Commerce Cloud personalizado</div>
+        <div class="stat-source">Fuente: Salesforce State of Commerce</div>
+      </div>
+      <div class="stat-card reveal">
+        <span class="stat-number" data-target="2.4" data-suffix="x" data-decimal="1">0x</span>
+        <div class="stat-label">Mayor capacidad analítica<br>con datos unificados</div>
+        <div class="stat-source">Fuente: Salesforce Data Cloud benchmark</div>
+      </div>
+      <div class="stat-card reveal">
+        <span class="stat-number" data-text="24/7">24/7</span>
+        <div class="stat-label">Disponibilidad del canal<br>con Agentforce operando</div>
+        <div class="stat-source">Fuente: Salesforce Agentforce</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── CTA ────────────────────────────────────────────── -->
+<section id="cta-section">
+  <div class="cta-bg"></div>
+  <div class="container">
+    <h2 class="cta-headline reveal">¿Listo para ver esto con los datos de Agricorp?</h2>
+    <p class="cta-sub reveal">Una sesión de 45 minutos con un demo en vivo usando su industria, sus métricas y sus flujos de distribución.</p>
+    <div class="cta-buttons reveal">
+      <a href="https://calendar.app.google/eAF6tmwP7mgRUuXX6" target="_blank" rel="noopener" class="btn-primary">
+        Agenda una sesión con Tomas
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/>
+        </svg>
+      </a>
+      <a href="#demos" class="btn-secondary">
+        Ver demos
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <polygon points="5 3 19 12 5 21 5 3"/>
+        </svg>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ── FOOTER ─────────────────────────────────────────── -->
+<footer>
+  <p>© 2026 Presentación preparada para Agricorp · Powered by <a href="https://salesforce.com" target="_blank">Salesforce</a> · Confidencial</p>
+</footer>
+
+<!-- GSAP + ScrollTrigger -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script src="script.js"></script>
+</body>
+</html>

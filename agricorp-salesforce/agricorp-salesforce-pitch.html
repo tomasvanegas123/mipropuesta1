@@ -1,0 +1,709 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Agricorp × Salesforce — Canal B2B + IA</title>
+  <meta name="description" content="Cómo Agricorp puede convertir su red de distribución y su data en ventaja competitiva" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <style>
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap');
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --green-primary: #4A8B2A;
+  --green-dark: #2D5A1B;
+  --green-light: #7AB648;
+  --green-pale: #C8E6C9;
+  --dark-bg: #0D1A0A;
+  --dark-card: rgba(255,255,255,0.04);
+  --light-bg: #F4F8F0;
+  --light-card: rgba(255,255,255,0.85);
+  --text-dark: #0D1A0A;
+  --text-light: #F0F5EC;
+  --text-muted: #6B7B62;
+  --glass-bg: rgba(255,255,255,0.08);
+  --glass-border: rgba(255,255,255,0.15);
+  --radius: 16px;
+  --radius-sm: 8px;
+  --transition: 0.3s ease;
+}
+
+html { scroll-behavior: smooth; font-size: 16px; }
+body { font-family: 'Inter', sans-serif; background: var(--dark-bg); color: var(--text-light); overflow-x: hidden; }
+
+::-webkit-scrollbar { width: 4px; }
+::-webkit-scrollbar-track { background: var(--dark-bg); }
+::-webkit-scrollbar-thumb { background: var(--green-primary); border-radius: 2px; }
+
+#scroll-progress {
+  position: fixed; top: 0; left: 0; height: 3px; z-index: 1001;
+  background: linear-gradient(90deg, var(--green-primary), var(--green-light));
+  width: 0%; transition: width 0.1s linear;
+}
+
+nav {
+  position: fixed; top: 3px; left: 0; right: 0; z-index: 1000;
+  padding: 0 2rem; height: 64px;
+  display: flex; align-items: center; justify-content: space-between;
+  background: rgba(13, 26, 10, 0.75);
+  backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px);
+  border-bottom: 1px solid rgba(74, 139, 42, 0.2);
+}
+
+.nav-logo { display: flex; align-items: center; gap: 10px; text-decoration: none; }
+.nav-logo-icon {
+  width: 36px; height: 36px;
+  background: linear-gradient(135deg, var(--green-primary), var(--green-dark));
+  border-radius: 8px; display: flex; align-items: center; justify-content: center;
+}
+.nav-logo span { font-size: 1.1rem; font-weight: 800; letter-spacing: 0.08em; color: var(--text-light); text-transform: uppercase; }
+.nav-logo .x-sf { font-size: 0.75rem; font-weight: 400; color: var(--green-pale); letter-spacing: 0.05em; }
+.nav-links { display: flex; gap: 2rem; list-style: none; }
+.nav-links a { font-size: 0.85rem; font-weight: 500; color: rgba(255,255,255,0.7); text-decoration: none; transition: color var(--transition); }
+.nav-links a:hover { color: var(--green-pale); }
+.nav-cta { background: var(--green-primary); color: #fff !important; padding: 0.5rem 1.2rem; border-radius: 40px; font-weight: 600 !important; }
+.nav-cta:hover { background: var(--green-light) !important; color: var(--dark-bg) !important; }
+.burger { display: none; flex-direction: column; gap: 5px; cursor: pointer; background: none; border: none; padding: 4px; }
+.burger span { display: block; width: 24px; height: 2px; background: var(--text-light); border-radius: 2px; transition: var(--transition); }
+
+#hero {
+  position: relative; min-height: 100vh;
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  text-align: center; padding: 6rem 2rem 4rem;
+  overflow: hidden; background: var(--dark-bg);
+}
+#hero-canvas { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+
+.hero-badge {
+  display: inline-flex; align-items: center; gap: 8px;
+  background: rgba(74,139,42,0.15); border: 1px solid rgba(74,139,42,0.4);
+  color: var(--green-pale); font-size: 0.8rem; font-weight: 600; letter-spacing: 0.08em;
+  padding: 0.4rem 1rem; border-radius: 40px; margin-bottom: 1.5rem; text-transform: uppercase;
+}
+.hero-badge-dot {
+  width: 6px; height: 6px; border-radius: 50%; background: var(--green-light);
+  animation: pulse 2s ease-in-out infinite;
+}
+@keyframes pulse { 0%, 100% { opacity: 1; transform: scale(1); } 50% { opacity: 0.5; transform: scale(1.4); } }
+
+.hero-content { position: relative; z-index: 2; max-width: 860px; }
+h1.hero-title {
+  font-size: clamp(2.4rem, 6vw, 5rem); font-weight: 900; line-height: 1.05;
+  background: linear-gradient(135deg, #fff 0%, var(--green-pale) 60%, var(--green-light) 100%);
+  -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+  background-clip: text; margin-bottom: 1.25rem;
+}
+.hero-subtitle {
+  font-size: clamp(1rem, 2vw, 1.25rem); font-weight: 300; color: rgba(255,255,255,0.65);
+  max-width: 620px; margin: 0 auto 2.5rem; line-height: 1.7;
+}
+.hero-ctas { display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; }
+
+.btn-primary {
+  background: linear-gradient(135deg, var(--green-primary), var(--green-dark));
+  color: #fff; font-weight: 700; font-size: 0.95rem;
+  padding: 0.85rem 2rem; border-radius: 40px; border: none;
+  text-decoration: none; display: inline-flex; align-items: center; gap: 8px;
+  transition: transform 0.2s, box-shadow 0.2s;
+  box-shadow: 0 4px 20px rgba(74,139,42,0.35);
+}
+.btn-primary:hover { transform: translateY(-2px); box-shadow: 0 8px 30px rgba(74,139,42,0.5); }
+.btn-secondary {
+  background: var(--glass-bg); color: var(--text-light); font-weight: 600; font-size: 0.95rem;
+  padding: 0.85rem 2rem; border-radius: 40px; border: 1px solid var(--glass-border);
+  text-decoration: none; display: inline-flex; align-items: center; gap: 8px;
+  backdrop-filter: blur(10px); transition: background 0.2s, border-color 0.2s;
+}
+.btn-secondary:hover { background: rgba(255,255,255,0.12); border-color: var(--green-pale); }
+
+.hero-scroll {
+  position: absolute; bottom: 2.5rem; left: 50%; transform: translateX(-50%);
+  display: flex; flex-direction: column; align-items: center; gap: 6px;
+  color: rgba(255,255,255,0.35); font-size: 0.7rem; letter-spacing: 0.12em; text-transform: uppercase;
+  animation: bounceY 2s ease-in-out infinite;
+}
+@keyframes bounceY { 0%,100% { transform: translateX(-50%) translateY(0); } 50% { transform: translateX(-50%) translateY(6px); } }
+
+#personas { background: var(--light-bg); padding: 5rem 2rem; color: var(--text-dark); }
+
+.section-tag { font-size: 0.75rem; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: var(--green-primary); display: block; margin-bottom: 0.5rem; }
+.section-title { font-size: clamp(1.8rem, 4vw, 2.8rem); font-weight: 800; line-height: 1.15; margin-bottom: 1rem; }
+.section-title.light { color: var(--text-light); }
+.section-lead { font-size: 1.05rem; color: var(--text-muted); max-width: 540px; line-height: 1.7; margin-bottom: 3rem; }
+.section-lead.light { color: rgba(255,255,255,0.55); }
+
+.cards-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; }
+.persona-card {
+  background: #fff; border: 1px solid rgba(74,139,42,0.12); border-radius: var(--radius);
+  padding: 2rem; box-shadow: 0 4px 24px rgba(0,0,0,0.06);
+  transition: transform 0.3s, box-shadow 0.3s;
+}
+.persona-card:hover { transform: translateY(-4px); box-shadow: 0 12px 40px rgba(74,139,42,0.12); }
+.avatar {
+  width: 56px; height: 56px; border-radius: 50%;
+  background: linear-gradient(135deg, var(--green-primary), var(--green-dark));
+  display: flex; align-items: center; justify-content: center; margin-bottom: 1rem;
+}
+.persona-name { font-size: 1rem; font-weight: 700; color: var(--text-dark); margin-bottom: 0.2rem; }
+.persona-role { font-size: 0.8rem; font-weight: 500; color: var(--green-primary); margin-bottom: 1rem; }
+.persona-quote { font-size: 0.95rem; color: #444; line-height: 1.65; font-style: italic; border-left: 3px solid var(--green-primary); padding-left: 1rem; }
+
+#hook { background: var(--dark-bg); padding: 5rem 2rem; text-align: center; position: relative; overflow: hidden; }
+.hook-bg { position: absolute; inset: 0; background: radial-gradient(ellipse 80% 60% at 50% 50%, rgba(74,139,42,0.12) 0%, transparent 70%); pointer-events: none; }
+.hook-headline { font-size: clamp(1.8rem, 4.5vw, 3.2rem); font-weight: 900; line-height: 1.15; max-width: 760px; margin: 0 auto; color: var(--text-light); position: relative; z-index: 1; }
+.hook-headline em { font-style: normal; color: var(--green-light); }
+.hook-sub { margin-top: 1.5rem; font-size: 1.05rem; color: rgba(255,255,255,0.5); max-width: 480px; margin-inline: auto; position: relative; z-index: 1; }
+
+#struggle { background: var(--light-bg); padding: 5rem 2rem; color: var(--text-dark); }
+.struggle-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: start; margin-top: 2rem; }
+.bar-group { display: flex; flex-direction: column; gap: 2rem; }
+.bar-label { font-size: 0.9rem; font-weight: 600; color: var(--text-dark); margin-bottom: 0.5rem; display: flex; justify-content: space-between; }
+.bar-label span { font-weight: 400; color: var(--text-muted); }
+.bar-track { height: 12px; background: #e0e0e0; border-radius: 6px; overflow: visible; position: relative; }
+.bar-fill { height: 100%; border-radius: 6px; width: 0%; transition: width 1.2s cubic-bezier(0.4, 0, 0.2, 1); position: relative; }
+.bar-fill.bad { background: linear-gradient(90deg, #e53935, #ef5350); }
+.bar-fill.good { background: linear-gradient(90deg, var(--green-primary), var(--green-light)); }
+.state-badge { display: inline-block; font-size: 0.7rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; padding: 0.25rem 0.75rem; border-radius: 20px; margin-bottom: 1rem; }
+.badge-before { background: rgba(229,57,53,0.1); color: #e53935; border: 1px solid rgba(229,57,53,0.2); }
+.badge-after { background: rgba(74,139,42,0.1); color: var(--green-primary); border: 1px solid rgba(74,139,42,0.2); }
+
+#shift { background: var(--dark-bg); padding: 5rem 2rem; }
+.shift-cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; margin-top: 2rem; }
+.shift-card {
+  background: var(--glass-bg); border: 1px solid var(--glass-border); border-radius: var(--radius);
+  padding: 2rem; backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px);
+  transition: transform 0.3s, border-color 0.3s, box-shadow 0.3s;
+}
+.shift-card:hover { transform: translateY(-6px); border-color: rgba(74,139,42,0.5); box-shadow: 0 20px 50px rgba(74,139,42,0.15); }
+.shift-icon { width: 48px; height: 48px; background: rgba(74,139,42,0.15); border-radius: 12px; display: flex; align-items: center; justify-content: center; margin-bottom: 1.25rem; }
+.shift-name { font-size: 1.1rem; font-weight: 700; color: var(--text-light); margin-bottom: 0.5rem; }
+.shift-desc { font-size: 0.9rem; color: rgba(255,255,255,0.55); line-height: 1.65; }
+
+#resolution { background: var(--light-bg); padding: 5rem 2rem; color: var(--text-dark); }
+.resolution-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; margin-top: 2rem; }
+.resolution-card { background: #fff; border: 1px solid rgba(74,139,42,0.15); border-radius: var(--radius); padding: 2rem; box-shadow: 0 4px 24px rgba(0,0,0,0.05); }
+.resolution-card .persona-name { margin-bottom: 0.75rem; }
+.resolution-quote { font-size: 0.95rem; color: #444; line-height: 1.65; font-style: italic; border-left: 3px solid var(--green-light); padding-left: 1rem; margin-bottom: 1.5rem; }
+
+#demos { background: var(--dark-bg); padding: 5rem 2rem; }
+.demos-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; margin-top: 2rem; }
+.demo-card {
+  background: var(--glass-bg); border: 1px solid var(--glass-border); border-radius: var(--radius);
+  padding: 2.5rem; backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px);
+  text-decoration: none; display: flex; flex-direction: column; gap: 1rem;
+  transition: transform 0.3s, border-color 0.3s, box-shadow 0.3s; cursor: pointer;
+}
+.demo-card:hover { transform: translateY(-6px); border-color: rgba(74,139,42,0.5); box-shadow: 0 20px 50px rgba(74,139,42,0.18); }
+.demo-icon { width: 52px; height: 52px; background: linear-gradient(135deg, rgba(74,139,42,0.25), rgba(45,90,27,0.25)); border-radius: 14px; display: flex; align-items: center; justify-content: center; border: 1px solid rgba(74,139,42,0.3); }
+.demo-title { font-size: 1.2rem; font-weight: 700; color: var(--text-light); }
+.demo-desc { font-size: 0.9rem; color: rgba(255,255,255,0.55); line-height: 1.65; flex: 1; }
+.demo-cta { display: inline-flex; align-items: center; gap: 6px; font-size: 0.85rem; font-weight: 600; color: var(--green-light); transition: gap 0.2s; }
+.demo-card:hover .demo-cta { gap: 10px; }
+
+#impact { background: var(--green-dark); padding: 5rem 2rem; text-align: center; position: relative; overflow: hidden; }
+.impact-bg { position: absolute; inset: 0; background: radial-gradient(ellipse 70% 70% at 50% 50%, rgba(122,182,72,0.1) 0%, transparent 70%); pointer-events: none; }
+.impact-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2rem; max-width: 900px; margin: 3rem auto 0; position: relative; z-index: 1; }
+.stat-card { background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.12); border-radius: var(--radius); padding: 2.5rem 1.5rem; backdrop-filter: blur(10px); }
+.stat-number { font-size: clamp(2.8rem, 6vw, 4.5rem); font-weight: 900; line-height: 1; background: linear-gradient(135deg, #fff, var(--green-pale)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; display: block; margin-bottom: 0.5rem; }
+.stat-label { font-size: 0.9rem; font-weight: 500; color: rgba(255,255,255,0.65); line-height: 1.5; }
+.stat-source { font-size: 0.72rem; color: rgba(255,255,255,0.3); margin-top: 0.5rem; }
+
+#cta-section { background: var(--dark-bg); padding: 6rem 2rem; text-align: center; position: relative; overflow: hidden; }
+.cta-bg { position: absolute; inset: 0; background: radial-gradient(ellipse 60% 80% at 50% 50%, rgba(74,139,42,0.08) 0%, transparent 70%); pointer-events: none; }
+.cta-headline { font-size: clamp(1.8rem, 4vw, 3rem); font-weight: 900; color: var(--text-light); max-width: 660px; margin: 0 auto 1.5rem; line-height: 1.15; position: relative; z-index: 1; }
+.cta-sub { font-size: 1.05rem; color: rgba(255,255,255,0.5); max-width: 480px; margin: 0 auto 2.5rem; line-height: 1.7; position: relative; z-index: 1; }
+.cta-buttons { display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; position: relative; z-index: 1; }
+
+footer { background: #060d04; padding: 2rem; text-align: center; color: rgba(255,255,255,0.25); font-size: 0.8rem; border-top: 1px solid rgba(74,139,42,0.1); }
+footer a { color: var(--green-primary); text-decoration: none; }
+
+.container { max-width: 1140px; margin: 0 auto; }
+.text-center { text-align: center; }
+.reveal { opacity: 0; transform: translateY(32px); }
+
+@media (max-width: 1024px) {
+  .cards-grid, .shift-cards, .resolution-grid { grid-template-columns: 1fr 1fr; }
+  .struggle-grid { grid-template-columns: 1fr; gap: 2.5rem; }
+  .demos-grid { grid-template-columns: 1fr; }
+  .impact-grid { grid-template-columns: repeat(3, 1fr); }
+}
+@media (max-width: 640px) {
+  nav { padding: 0 1.25rem; }
+  .nav-links { display: none; flex-direction: column; gap: 1rem; position: fixed; top: 67px; left: 0; right: 0; background: rgba(13,26,10,0.97); padding: 2rem; border-bottom: 1px solid rgba(74,139,42,0.2); }
+  .nav-links.open { display: flex; }
+  .burger { display: flex; }
+  .cards-grid, .shift-cards, .resolution-grid, .impact-grid { grid-template-columns: 1fr; }
+  .hero-ctas { flex-direction: column; align-items: center; }
+  .btn-primary, .btn-secondary { width: 100%; max-width: 320px; justify-content: center; }
+  .cta-buttons { flex-direction: column; align-items: center; }
+  section { padding: 4rem 1.25rem !important; }
+}
+  </style>
+</head>
+<body>
+
+<div id="scroll-progress"></div>
+
+<nav>
+  <a href="#hero" class="nav-logo">
+    <div class="nav-logo-icon">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.5">
+        <path d="M12 2C8 2 4 5 4 9c0 5 8 13 8 13s8-8 8-13c0-4-4-7-8-7z"/>
+        <circle cx="12" cy="9" r="2.5"/>
+      </svg>
+    </div>
+    <div>
+      <span>AGRICORP</span>
+      <div class="x-sf">× Salesforce</div>
+    </div>
+  </a>
+  <ul class="nav-links" id="nav-links">
+    <li><a href="#personas">Contexto</a></li>
+    <li><a href="#struggle">Desafío</a></li>
+    <li><a href="#shift">Solución</a></li>
+    <li><a href="#demos">Demos</a></li>
+    <li><a href="#impact">Impacto</a></li>
+    <li><a href="#cta-section" class="nav-cta">Agenda</a></li>
+  </ul>
+  <button class="burger" id="burger" aria-label="Menú">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<section id="hero">
+  <canvas id="hero-canvas"></canvas>
+  <div class="hero-content">
+    <div class="hero-badge">
+      <span class="hero-badge-dot"></span>
+      Presentación para Agricorp · 2026
+    </div>
+    <h1 class="hero-title">Tu canal B2B,<br>potenciado por IA</h1>
+    <p class="hero-subtitle">
+      Cómo Agricorp puede convertir su red de distribución y su data en ventaja competitiva con Salesforce.
+    </p>
+    <div class="hero-ctas">
+      <a href="#cta-section" class="btn-primary">
+        Agenda una sesión con Tomas
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+      </a>
+      <a href="#demos" class="btn-secondary">
+        Ver demos
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+      </a>
+    </div>
+  </div>
+  <div class="hero-scroll">
+    <svg width="16" height="20" viewBox="0 0 16 20" fill="none" stroke="currentColor" stroke-width="1.5">
+      <rect x="5" y="2" width="6" height="10" rx="3"/>
+      <line x1="8" y1="14" x2="8" y2="18"/>
+      <polyline points="5 16 8 19 11 16"/>
+    </svg>
+    Scroll
+  </div>
+</section>
+
+<section id="personas">
+  <div class="container">
+    <span class="section-tag">El equipo de Agricorp</span>
+    <h2 class="section-title">Tres voces, un mismo desafío</h2>
+    <p class="section-lead">Antes de hablar de tecnología, escuchemos a quienes la necesitan.</p>
+    <div class="cards-grid">
+      <div class="persona-card reveal">
+        <div class="avatar">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.5">
+            <path d="M20 7H4a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2z"/>
+            <path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/>
+          </svg>
+        </div>
+        <div class="persona-name">Diego Muñoz</div>
+        <div class="persona-role">Director de Commerce</div>
+        <blockquote class="persona-quote">"Tenemos la data, pero no la estamos usando. Cada temporada dejamos dinero sobre la mesa."</blockquote>
+      </div>
+      <div class="persona-card reveal">
+        <div class="avatar">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.5">
+            <rect x="2" y="3" width="20" height="14" rx="2"/>
+            <path d="M8 21h8M12 17v4"/>
+          </svg>
+        </div>
+        <div class="persona-name">Gerente de TI</div>
+        <div class="persona-role">Infraestructura & Sistemas</div>
+        <blockquote class="persona-quote">"Nuestros sistemas no se hablan entre sí. El ERP, el CRM y el portal son tres islas separadas."</blockquote>
+      </div>
+      <div class="persona-card reveal">
+        <div class="avatar">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.5">
+            <path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/>
+          </svg>
+        </div>
+        <div class="persona-name">CEO</div>
+        <div class="persona-role">Dirección General</div>
+        <blockquote class="persona-quote">"Quiero que la IA trabaje para nosotros, no al revés. Necesito resultados, no proyectos piloto eternos."</blockquote>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="hook">
+  <div class="hook-bg"></div>
+  <div class="container text-center">
+    <h2 class="hook-headline reveal">
+      El mercado agrícola B2B está cambiando<br>
+      <em>más rápido que los sistemas que lo soportan.</em>
+    </h2>
+    <p class="hook-sub reveal">Los distribuidores esperan experiencias digitales. La competencia ya las ofrece. El reloj corre.</p>
+  </div>
+</section>
+
+<section id="struggle">
+  <div class="container">
+    <span class="section-tag">El estado actual</span>
+    <h2 class="section-title">Antes de Salesforce: el costo de la fricción</h2>
+    <p class="section-lead">Así se ve hoy la operación B2B de muchas agro-empresas en Centroamérica.</p>
+    <div class="struggle-grid">
+      <div>
+        <div class="state-badge badge-before">Estado actual ↓</div>
+        <div class="bar-group" id="bars-before">
+          <div class="bar-item reveal">
+            <div class="bar-label">Pedidos gestionados manualmente <span>85%</span></div>
+            <div class="bar-track"><div class="bar-fill bad" data-width="85"></div></div>
+          </div>
+          <div class="bar-item reveal">
+            <div class="bar-label">Data sin monetizar <span>90%</span></div>
+            <div class="bar-track"><div class="bar-fill bad" data-width="90"></div></div>
+          </div>
+          <div class="bar-item reveal">
+            <div class="bar-label">Visibilidad de inventario en tiempo real <span>20%</span></div>
+            <div class="bar-track"><div class="bar-fill bad" data-width="20"></div></div>
+          </div>
+          <div class="bar-item reveal">
+            <div class="bar-label">Compradores que evitan outreach irrelevante <span>73%</span></div>
+            <div class="bar-track"><div class="bar-fill bad" data-width="73"></div></div>
+          </div>
+        </div>
+      </div>
+      <div>
+        <div class="state-badge badge-after">Con Salesforce ↑</div>
+        <div class="bar-group" id="bars-after">
+          <div class="bar-item reveal">
+            <div class="bar-label">Pedidos automatizados con IA <span>85%</span></div>
+            <div class="bar-track"><div class="bar-fill good" data-width="85"></div></div>
+          </div>
+          <div class="bar-item reveal">
+            <div class="bar-label">Data activada en decisiones <span>90%</span></div>
+            <div class="bar-track"><div class="bar-fill good" data-width="90"></div></div>
+          </div>
+          <div class="bar-item reveal">
+            <div class="bar-label">Inventario en tiempo real <span>95%</span></div>
+            <div class="bar-track"><div class="bar-fill good" data-width="95"></div></div>
+          </div>
+          <div class="bar-item reveal">
+            <div class="bar-label">Personalización activa del canal <span>88%</span></div>
+            <div class="bar-track"><div class="bar-fill good" data-width="88"></div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="shift">
+  <div class="container">
+    <span class="section-tag" style="color:var(--green-pale)">La solución</span>
+    <h2 class="section-title light">Una plataforma. Tres superpoderes.</h2>
+    <p class="section-lead light">Salesforce conecta ventas, datos e inteligencia en una sola capa operacional.</p>
+    <div class="shift-cards">
+      <div class="shift-card reveal">
+        <div class="shift-icon">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#7AB648" stroke-width="1.5">
+            <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>
+            <polyline points="9 22 9 12 15 12 15 22"/>
+          </svg>
+        </div>
+        <div class="shift-name">B2B Commerce Cloud</div>
+        <div class="shift-desc">Portal de autoservicio para distribuidores con catálogo inteligente, precios por segmento y órdenes 24/7 sin fricción.</div>
+      </div>
+      <div class="shift-card reveal">
+        <div class="shift-icon">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#7AB648" stroke-width="1.5">
+            <ellipse cx="12" cy="5" rx="9" ry="3"/>
+            <path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"/>
+            <path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/>
+          </svg>
+        </div>
+        <div class="shift-name">Data Cloud + Tableau</div>
+        <div class="shift-desc">Unifica ERP, CRM y operaciones de campo en una sola fuente de verdad. Analítica predictiva para cada temporada y segmento.</div>
+      </div>
+      <div class="shift-card reveal">
+        <div class="shift-icon">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#7AB648" stroke-width="1.5">
+            <path d="M12 2a10 10 0 1 0 10 10"/>
+            <path d="M12 8v4l3 3"/>
+            <path d="M18.5 2.5l3 3-9 9-4 1 1-4 9-9z"/>
+          </svg>
+        </div>
+        <div class="shift-name">Agentforce</div>
+        <div class="shift-desc">Agentes de IA que gestionan pedidos, responden consultas y hacen seguimiento de oportunidades de forma autónoma, sin intervención humana.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="resolution">
+  <div class="container">
+    <span class="section-tag">Después de la transformación</span>
+    <h2 class="section-title">El equipo de Agricorp, empoderado</h2>
+    <p class="section-lead">Con Salesforce, las mismas personas logran resultados radicalmente distintos.</p>
+    <div class="resolution-grid">
+      <div class="resolution-card reveal">
+        <div class="persona-name">Diego Muñoz</div>
+        <div class="persona-role" style="color:var(--green-primary);font-size:0.8rem;font-weight:500;margin-bottom:1rem;">Director de Commerce</div>
+        <blockquote class="resolution-quote">"Ahora veo en tiempo real qué distribuidor está listo para reordenar y qué producto recomendar. La data trabaja para mí."</blockquote>
+        <div class="bar-track"><div class="bar-fill good" data-width="82" style="width:0%"></div></div>
+        <div style="font-size:0.75rem;color:var(--text-muted);margin-top:0.4rem;">+30% conversión B2B</div>
+      </div>
+      <div class="resolution-card reveal">
+        <div class="persona-name">Gerente de TI</div>
+        <div class="persona-role" style="color:var(--green-primary);font-size:0.8rem;font-weight:500;margin-bottom:1rem;">Infraestructura & Sistemas</div>
+        <blockquote class="resolution-quote">"Todos los sistemas ahora comparten datos en tiempo real. Una sola integración, cero silos. Mi equipo duerme tranquilo."</blockquote>
+        <div class="bar-track"><div class="bar-fill good" data-width="90" style="width:0%"></div></div>
+        <div style="font-size:0.75rem;color:var(--text-muted);margin-top:0.4rem;">2.4x mayor capacidad analítica</div>
+      </div>
+      <div class="resolution-card reveal">
+        <div class="persona-name">CEO</div>
+        <div class="persona-role" style="color:var(--green-primary);font-size:0.8rem;font-weight:500;margin-bottom:1rem;">Dirección General</div>
+        <blockquote class="resolution-quote">"El canal B2B opera solo en las noches y los fines de semana. Agentforce atiende a los distribuidores mientras yo duermo."</blockquote>
+        <div class="bar-track"><div class="bar-fill good" data-width="100" style="width:0%"></div></div>
+        <div style="font-size:0.75rem;color:var(--text-muted);margin-top:0.4rem;">24/7 disponibilidad del canal</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="demos">
+  <div class="container">
+    <span class="section-tag" style="color:var(--green-pale)">Demos en vivo</span>
+    <h2 class="section-title light">Véalo en acción</h2>
+    <p class="section-lead light">Dos demos que muestran exactamente lo que Agricorp puede implementar.</p>
+    <div class="demos-grid">
+      <a href="https://www.salesforce.com/products/demos/" target="_blank" rel="noopener" class="demo-card reveal">
+        <div class="demo-icon">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#7AB648" stroke-width="1.5">
+            <path d="M12 2a10 10 0 1 0 10 10"/>
+            <path d="M12 8v4l3 3"/>
+            <path d="M18.5 2.5l3 3-9 9-4 1 1-4 9-9z"/>
+          </svg>
+        </div>
+        <div class="demo-title">Agentforce Commerce</div>
+        <div class="demo-desc">Cómo un agente de IA gestiona pedidos B2B de forma autónoma, 24/7 — sin intervención del equipo de ventas.</div>
+        <div class="demo-cta">Ver Agentforce en acción <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg></div>
+      </a>
+      <a href="https://www.salesforce.com/eu/commerce/b2b-ecommerce/" target="_blank" rel="noopener" class="demo-card reveal">
+        <div class="demo-icon">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#7AB648" stroke-width="1.5">
+            <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>
+            <polyline points="9 22 9 12 15 12 15 22"/>
+          </svg>
+        </div>
+        <div class="demo-title">B2B Commerce Platform</div>
+        <div class="demo-desc">Portal de autoservicio para distribuidores con catálogo inteligente, precios por segmento y gestión de órdenes en tiempo real.</div>
+        <div class="demo-cta">Ver B2B Commerce <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg></div>
+      </a>
+    </div>
+  </div>
+</section>
+
+<section id="impact">
+  <div class="impact-bg"></div>
+  <div class="container text-center" style="position:relative;z-index:1;">
+    <span class="section-tag" style="color:var(--green-pale)">El impacto</span>
+    <h2 class="section-title light">Números que importan</h2>
+    <p class="section-lead light" style="margin-inline:auto;">Benchmarks verificados de clientes Salesforce en el sector B2B.</p>
+    <div class="impact-grid">
+      <div class="stat-card reveal">
+        <span class="stat-number" data-target="30" data-suffix="%">0%</span>
+        <div class="stat-label">Aumento en conversión B2B<br>con Commerce Cloud personalizado</div>
+        <div class="stat-source">Fuente: Salesforce State of Commerce</div>
+      </div>
+      <div class="stat-card reveal">
+        <span class="stat-number" data-target="2.4" data-suffix="x" data-decimal="1">0x</span>
+        <div class="stat-label">Mayor capacidad analítica<br>con datos unificados</div>
+        <div class="stat-source">Fuente: Salesforce Data Cloud benchmark</div>
+      </div>
+      <div class="stat-card reveal">
+        <span class="stat-number" data-text="24/7">24/7</span>
+        <div class="stat-label">Disponibilidad del canal<br>con Agentforce operando</div>
+        <div class="stat-source">Fuente: Salesforce Agentforce</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="cta-section">
+  <div class="cta-bg"></div>
+  <div class="container">
+    <h2 class="cta-headline reveal">¿Listo para ver esto con los datos de Agricorp?</h2>
+    <p class="cta-sub reveal">Una sesión de 45 minutos con un demo en vivo usando su industria, sus métricas y sus flujos de distribución.</p>
+    <div class="cta-buttons reveal">
+      <a href="https://calendar.app.google/eAF6tmwP7mgRUuXX6" target="_blank" rel="noopener" class="btn-primary">
+        Agenda una sesión con Tomas
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/>
+        </svg>
+      </a>
+      <a href="#demos" class="btn-secondary">
+        Ver demos
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+      </a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <p>© 2026 Presentación preparada para Agricorp · Powered by <a href="https://salesforce.com" target="_blank">Salesforce</a> · Confidencial</p>
+</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script>
+gsap.registerPlugin(ScrollTrigger);
+
+const progressBar = document.getElementById('scroll-progress');
+window.addEventListener('scroll', () => {
+  const scrolled = window.scrollY;
+  const max = document.body.scrollHeight - window.innerHeight;
+  progressBar.style.width = (scrolled / max * 100) + '%';
+}, { passive: true });
+
+const burger = document.getElementById('burger');
+const navLinks = document.getElementById('nav-links');
+burger.addEventListener('click', () => {
+  navLinks.classList.toggle('open');
+  burger.setAttribute('aria-expanded', navLinks.classList.contains('open'));
+});
+navLinks.querySelectorAll('a').forEach(a => a.addEventListener('click', () => navLinks.classList.remove('open')));
+
+(function initParticles() {
+  const canvas = document.getElementById('hero-canvas');
+  const ctx = canvas.getContext('2d');
+  const colors = ['#4A8B2A', '#7AB648', '#C8E6C9', '#2D5A1B', '#A5D6A7'];
+  let particles = [], W, H;
+  function resize() { W = canvas.width = canvas.offsetWidth; H = canvas.height = canvas.offsetHeight; }
+  resize();
+  window.addEventListener('resize', resize);
+  function spawnParticles() {
+    particles = [];
+    const count = Math.min(80, Math.floor(W * H / 14000));
+    for (let i = 0; i < count; i++) {
+      particles.push({ x: Math.random()*W, y: Math.random()*H, r: 1+Math.random()*2.5, vx: (Math.random()-0.5)*0.35, vy: (Math.random()-0.5)*0.35, color: colors[Math.floor(Math.random()*colors.length)], alpha: 0.15+Math.random()*0.45, phase: Math.random()*Math.PI*2 });
+    }
+  }
+  spawnParticles();
+  window.addEventListener('resize', spawnParticles);
+  let frame = 0;
+  function draw() {
+    ctx.clearRect(0, 0, W, H);
+    frame++;
+    const grd = ctx.createRadialGradient(W/2, H/2, H*0.05, W/2, H/2, H*0.8);
+    grd.addColorStop(0, 'rgba(74,139,42,0.06)'); grd.addColorStop(1, 'rgba(0,0,0,0)');
+    ctx.fillStyle = grd; ctx.fillRect(0, 0, W, H);
+    particles.forEach(p => {
+      p.x += p.vx; p.y += p.vy;
+      if (p.x < -10) p.x = W+10; if (p.x > W+10) p.x = -10;
+      if (p.y < -10) p.y = H+10; if (p.y > H+10) p.y = -10;
+      const pulse = p.alpha * (0.7 + 0.3*Math.sin(frame*0.015+p.phase));
+      ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, Math.PI*2);
+      ctx.fillStyle = p.color; ctx.globalAlpha = pulse; ctx.fill(); ctx.globalAlpha = 1;
+    });
+    for (let i = 0; i < particles.length; i++) {
+      for (let j = i+1; j < particles.length; j++) {
+        const dx = particles[i].x-particles[j].x, dy = particles[i].y-particles[j].y;
+        const dist = Math.sqrt(dx*dx+dy*dy);
+        if (dist < 120) {
+          ctx.beginPath(); ctx.moveTo(particles[i].x, particles[i].y); ctx.lineTo(particles[j].x, particles[j].y);
+          ctx.strokeStyle = '#4A8B2A'; ctx.globalAlpha = (1-dist/120)*0.12; ctx.lineWidth = 0.8; ctx.stroke(); ctx.globalAlpha = 1;
+        }
+      }
+    }
+    requestAnimationFrame(draw);
+  }
+  draw();
+})();
+
+gsap.timeline({ delay: 0.2 })
+  .from('.hero-badge', { opacity: 0, y: -20, duration: 0.6, ease: 'power2.out' })
+  .from('.hero-title', { opacity: 0, y: 40, duration: 0.8, ease: 'power3.out' }, '-=0.3')
+  .from('.hero-subtitle', { opacity: 0, y: 30, duration: 0.7, ease: 'power2.out' }, '-=0.4')
+  .from('.hero-ctas > *', { opacity: 0, y: 20, stagger: 0.15, duration: 0.6, ease: 'power2.out' }, '-=0.3')
+  .from('.hero-scroll', { opacity: 0, duration: 0.8 }, '-=0.2');
+
+gsap.utils.toArray('.reveal').forEach(el => {
+  gsap.fromTo(el, { opacity: 0, y: 36 }, { opacity: 1, y: 0, duration: 0.75, ease: 'power2.out',
+    scrollTrigger: { trigger: el, start: 'top 88%', toggleActions: 'play none none none' }
+  });
+});
+
+gsap.utils.toArray('section').forEach(section => {
+  const els = [section.querySelector('.section-tag'), section.querySelector('.section-title'), section.querySelector('.section-lead')].filter(Boolean);
+  if (!els.length) return;
+  gsap.fromTo(els, { opacity: 0, y: 28 }, { opacity: 1, y: 0, duration: 0.7, stagger: 0.12, ease: 'power2.out',
+    scrollTrigger: { trigger: section, start: 'top 80%', toggleActions: 'play none none none' }
+  });
+});
+
+const hook = document.querySelector('.hook-headline');
+if (hook) gsap.fromTo(hook, { opacity: 0, scale: 0.96 }, { opacity: 1, scale: 1, duration: 1, ease: 'power3.out',
+  scrollTrigger: { trigger: hook, start: 'top 75%', toggleActions: 'play none none none' }
+});
+
+function animateBars(sel) {
+  const bars = document.querySelectorAll(sel + ' .bar-fill');
+  if (!bars.length) return;
+  ScrollTrigger.create({ trigger: sel, start: 'top 75%', once: true,
+    onEnter: () => bars.forEach(bar => gsap.to(bar, { width: (bar.getAttribute('data-width')||0)+'%', duration: 1.4, ease: 'power2.inOut', delay: 0.1 }))
+  });
+}
+animateBars('#bars-before'); animateBars('#bars-after');
+
+ScrollTrigger.create({ trigger: '#resolution', start: 'top 75%', once: true,
+  onEnter: () => document.querySelectorAll('#resolution .bar-fill').forEach(bar =>
+    gsap.to(bar, { width: (bar.getAttribute('data-width')||0)+'%', duration: 1.4, ease: 'power2.inOut', delay: 0.3 }))
+});
+
+function countUp(el) {
+  if (el.dataset.text) return;
+  const target = parseFloat(el.dataset.target), suffix = el.dataset.suffix||'', dec = el.dataset.decimal ? parseInt(el.dataset.decimal) : 0;
+  const start = { val: 0 };
+  gsap.to(start, { val: target, duration: 2, ease: 'power2.out',
+    onUpdate: () => { el.textContent = start.val.toFixed(dec)+suffix; },
+    onComplete: () => { el.textContent = target.toFixed(dec)+suffix; }
+  });
+}
+document.querySelectorAll('.stat-number[data-target]').forEach(el => {
+  ScrollTrigger.create({ trigger: el, start: 'top 85%', once: true, onEnter: () => countUp(el) });
+});
+
+gsap.fromTo('.shift-card', { opacity: 0, y: 40 }, { opacity: 1, y: 0, duration: 0.7, stagger: 0.15, ease: 'power2.out',
+  scrollTrigger: { trigger: '.shift-cards', start: 'top 78%', toggleActions: 'play none none none' }
+});
+gsap.fromTo('.demo-card', { opacity: 0, y: 40 }, { opacity: 1, y: 0, duration: 0.7, stagger: 0.2, ease: 'power2.out',
+  scrollTrigger: { trigger: '.demos-grid', start: 'top 78%', toggleActions: 'play none none none' }
+});
+gsap.fromTo('.stat-card', { opacity: 0, scale: 0.92, y: 30 }, { opacity: 1, scale: 1, y: 0, duration: 0.7, stagger: 0.15, ease: 'back.out(1.4)',
+  scrollTrigger: { trigger: '.impact-grid', start: 'top 78%', toggleActions: 'play none none none' }
+});
+gsap.to('.cta-bg', { scale: 1.3, scrollTrigger: { trigger: '#cta-section', start: 'top bottom', end: 'bottom top', scrub: 1.5 } });
+
+const allSections = document.querySelectorAll('section[id]');
+const navItems = document.querySelectorAll('.nav-links a');
+ScrollTrigger.create({ onUpdate: () => {
+  let current = '';
+  allSections.forEach(s => { if (s.getBoundingClientRect().top <= 80) current = s.id; });
+  navItems.forEach(a => { a.style.color = a.getAttribute('href') === '#'+current ? 'var(--green-pale)' : ''; });
+}});
+</script>
+</body>
+</html>
